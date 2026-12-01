@@ -33,5 +33,5 @@ covers every supplied admissible cardinality. The Laguerre expansion takes
 the large-address limit at a fixed number of marks. For balanced weight,
 complementary sets implement the same phase channel. The flagged-erasure
 result uses the same bare oracle, immediate loss and an explicitly charged
-protected quantum register. The sister companion on continuous-phase retrieval
+protected quantum register. A related analysis of continuous-phase retrieval
 is Quantum-Phase-Gate-Erasure/science/flagged-search.md.
