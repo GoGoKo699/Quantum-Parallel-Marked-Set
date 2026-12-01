@@ -90,7 +90,7 @@ For the remaining singleton cases with three calls, one address is trivial and a
 
 ## Connection to continuous-phase retrieval
 
-The [phase-gate erasure companion](https://github.com/GoGoKo699/Quantum-Phase-Gate-Erasure/blob/main/science/flagged-search.md)
+The [related phase-gate erasure analysis](https://github.com/GoGoKo699/Quantum-Phase-Gate-Erasure/blob/main/science/flagged-search.md)
 uses the same partial-trace expansion to analyze exact delayed application of
 a continuous phase gate. The branchwise criterion changes with the output.
 Here branches for different marks must have orthogonal supports. In delayed
