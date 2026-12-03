@@ -13,6 +13,9 @@ Scientific routes
   positive bracketing and finite endpoint for the even-moment construction.
 - science/receiver.md: signed incidence multipliers, explicit Schur-transform
   decoder, address routing and known-gate resource bounds.
+- science/flagged-query-law.md: exact singleton query threshold after one
+  flagged port loss, two occupancy moments, orbit probes and a tagged
+  exact decoder. The converse permits arbitrary protected memory.
 - science/flagged-erasure.md: exact model after one flagged port loss, Gram
   constraints, qutrit construction and coherent-memory optimum. For classical
   identification, a protected qubit remains open at five addresses.
@@ -32,6 +35,8 @@ multi-round enumeration or a circuit-depth benchmark. The finite program
 covers every supplied admissible cardinality. The Laguerre expansion takes
 the large-address limit at a fixed number of marks. For balanced weight,
 complementary sets implement the same phase channel. The flagged-erasure
-result uses the same bare oracle, immediate loss and an explicitly charged
-protected quantum register. A related analysis of continuous-phase retrieval
-is Quantum-Phase-Gate-Erasure/science/flagged-search.md.
+query law uses the same bare oracle, immediate loss and an explicitly charged
+N-dimensional protected tag. It gives the same query count for exact classical
+and coherent recovery with unrestricted protected dimension. The qutrit result
+concerns protected dimension at five addresses. For related continuous-phase
+retrieval, see Quantum-Phase-Gate-Erasure/science/flagged-search.md.

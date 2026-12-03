@@ -28,3 +28,20 @@ all three single-port marginals. It verifies the moment nullspace that forces th
 repeated-tuple weights and the negative orbit mass for six addresses. All these
 checks use integer or rational arithmetic. See the [flagged-erasure proof](../science/flagged-erasure.md)
 for the converse, exact construction and coherent receiver.
+
+## Exact query budget after one erasure
+
+```bash
+python3 verification/check_flagged_query_law.py
+```
+
+The verifier checks the orbit weights and two occupancy moments for $`4\le N\le120`$
+using rational arithmetic. At $`4\le N\le9`$ it independently expands the
+ordered query tuples. It checks the Gram matrix on the full mark and
+hidden-address labels for every possible lost port, including disjoint
+supports at unequal hidden labels and a uniform squared norm of $`1/N`$.
+At $`4\le N\le30`$ it enumerates all feasible occupancy patterns for each
+call budget up to the predicted optimum and tests exact convex-hull
+membership for the two target moments. These checks cover all four residue
+classes. The [query-budget proof](../science/flagged-query-law.md) gives the
+all-size converse and construction.

@@ -70,6 +70,21 @@ diagonal entries. The two orders of a distinct survivor pair bound its Gram
 rank by twice the protected tag dimension. The moment equations are enough
 to force an explicit common Gram structure. [Gram identities](../science/flagged-erasure.md#the-gram-identities-at-five-addresses)
 
+## What changes the call budget
+
+Summing the diagonal branch equations over all marked pairs gives the
+lossless parity moment. Summing just the pairs containing the hidden address
+weights each hidden label by its occupancy in the queried tuple. The resulting
+second identity constrains how many addresses can have odd occupancy. At half
+as many calls as addresses, equality forces a mixture of all-distinct and
+all-even tuples, and the all-even branch requires an even call count.
+
+Under address and port symmetry, these two sums recover the individual
+diagonal equations. Tagging the sum of the addresses modulo the address count
+handles the off-diagonal branch overlaps. Use the explicit orbit weights to
+construct the perfect-discrimination measurement and compare the exact call
+budget with the lossless result. [Flagged query law](../science/flagged-query-law.md)
+
 ## The qutrit and coherent recovery
 
 For each distinct survivor pair, the two rows with repeated addresses use
