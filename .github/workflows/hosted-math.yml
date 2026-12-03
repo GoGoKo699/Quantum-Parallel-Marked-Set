@@ -21,7 +21,6 @@ jobs:
     env:
       CAPTURE_REVISION: 'f372f0a8dd76d7ef993680d5537f9e18ee10bbef'
       PROBE_PAGE: 'science/flagged-query-law.md'
-      NODE_PATH: ${{ runner.temp }}/math-runtime/node_modules
     steps:
       - name: Check out validation code and its source history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -39,6 +38,7 @@ jobs:
           node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
       - name: Probe one source page at both widths
         run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           node verification/hosted_math/probe_hosted_math.cjs \
             --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
             --revision "$CAPTURE_REVISION" --page "$PROBE_PAGE" \
@@ -46,6 +46,7 @@ jobs:
       - name: Compare every hosted mathematical expression
         shell: bash
         run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           capture=(
             node verification/hosted_math/capture_hosted_math.cjs
             --root "$GITHUB_WORKSPACE"
