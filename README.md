@@ -31,15 +31,23 @@ Count every phase port, including padding. Budget the classical moment calculati
 
 ## One flagged query-port erasure
 
-With five addresses and one mark, three calls are necessary and sufficient if
-an arbitrary queried address register is erased immediately after the layer.
-A protected qutrit suffices for exact identification and is optimal for coherent
-recovery of the queried mark states. Exact identification requires quantum
-memory. Whether a protected qubit suffices for identification remains open.
-The [flagged-erasure proof](science/flagged-erasure.md) gives the probe, receiver
-and finite obstructions.
+For one mark, suppose an arbitrary queried register is erased immediately
+after the layer and its position is flagged. The exact minimum is
+$`N/2`$ when $`N\ge4`$ is divisible by four, $`N/2+1`$ when $`N\ge6`$ and
+$`N=2\pmod4`$, and $`(N+1)/2`$ for odd $`N\ge5`$. One flagged loss adds
+$`\sqrt N/2+O(1)`$ calls to the lossless optimum. The
+[query-budget proof](science/flagged-query-law.md) derives this from two occupancy
+moments and gives a probe and receiver with a protected register of dimension
+$`N`$. The same call minimum holds for coherent recovery when the protected
+dimension is unrestricted.
 
-For this five-address case, prepare the specified joint state on three query registers and a protected qutrit. Call all three phase ports once. Use the erasure flag to select the fixed decoder on the two surviving query registers and the qutrit, then measure the mark label. All three calls count, and the receiver needs only the erasure position from the flag.
+For five addresses, the minimum is three calls and the
+[specialized probe](science/flagged-erasure.md#a-qutrit-construction) uses
+a protected qutrit. The qutrit is optimal for coherent recovery of the
+queried mark states. Exact label recovery requires quantum memory, with
+the protected-qubit case still open. In either construction the flag selects
+a decoder acting on the surviving query registers and the protected tag.
+Every port counts as a call.
 
 [Quantum Phase Gate Erasure](https://github.com/GoGoKo699/Quantum-Phase-Gate-Erasure/blob/main/science/flagged-search.md)
 uses the same hidden-branch expansion to study exact delayed retrieval of a
@@ -52,7 +60,8 @@ protected stored quantum register.
 - [Optimal probe design](science/moment-design.md) reduces exact recovery to finite moment matching and gives worked instances.
 - [Fixed-mark asymptotics](science/asymptotics.md) proves the Laguerre coefficient and the parity-grid construction.
 - [Schur decoder](science/receiver.md) gives the readout circuit and accounts for routing, workspace and gate precision.
-- [Flagged-erasure search](science/flagged-erasure.md) gives the protected-memory bounds and the qutrit construction.
+- [Flagged query budget](science/flagged-query-law.md) gives the singleton threshold, probe and receiver.
+- [Flagged-erasure memory](science/flagged-erasure.md) gives the five-address memory bounds and the qutrit construction.
 - [Related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib) trace the inherited ingredients and closest benchmarks.
 
 ## Learn the project
@@ -61,7 +70,7 @@ The educational anchor is John Watrous's *The Theory of Quantum Information* (Ca
 
 ## Reproduce the finite checks
 
-Follow the [verification guide](verification/README.md) to check exact rational probes, query minima, decoder spectra and the flagged-erasure qutrit.
+Follow the [verification guide](verification/README.md) to check exact rational probes, query minima, decoder spectra, and the hidden-address branch Grams for both erasure constructions.
 
 ## Scope
 

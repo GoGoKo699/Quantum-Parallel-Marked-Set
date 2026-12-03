@@ -34,10 +34,16 @@ L_{\lceil r/2\rceil}^{(-1/2)}(a_r/2)=0,
 The [erasure extension](flagged-erasure.md) keeps the same bare oracle and
 removes an arbitrary queried port immediately after the simultaneous layer.
 The receiver learns which port was lost and can access an explicitly charged
-protected register. For five addresses and one mark, three calls are necessary
-and sufficient, a protected qutrit suffices, and a protected qubit for classical
-identification is open. Coherent recovery of the queried mark states requires
-exactly a qutrit. The results above assume all queried ports reach the receiver.
+protected register. The [exact flagged-loss query budget](flagged-query-law.md)
+for one mark and $`N\ge4`$ is $`N/2`$ at $`N=0\pmod4`$, $`N/2+1`$ at
+$`N=2\pmod4`$, and $`(N+1)/2`$ for odd $`N`$. Its converse permits arbitrary
+protected memory, and a protected register of dimension $`N`$ attains both
+exact identification and coherent recovery. The
+[five-address construction](flagged-erasure.md#a-qutrit-construction)
+uses three calls and reduces the protected register to a qutrit. A qutrit is
+optimal for coherent recovery in that case. A protected qubit for exact label
+recovery remains open. The results in the preceding section assume that all
+queried ports reach the receiver.
 
 ## Comparisons within the model
 

@@ -36,3 +36,11 @@ is supplied. The coherent recovery criterion uses [Emanuel Knill and Raymond
 Laflamme](https://doi.org/10.1103/PhysRevA.55.900) on the span of the oracle
 outputs. The [Watrous bridge](../learning/WATROUS_BRIDGE.md) gives the reduction
 and support-discrimination prerequisites.
+
+The [singleton query law](../science/flagged-query-law.md) keeps Wu and Duan's
+bare phase ports and requires the same probe to survive loss at each port. Its
+first moment identity recovers the clean pairwise condition. Its second comes
+from conditioning on the address at the lost port and averages over pairs
+containing that address. The resulting occupancy constraint controls the
+query overhead even with unrestricted protected memory. The tagged construction
+uses the same hidden-branch expansion as the finite qutrit problem.

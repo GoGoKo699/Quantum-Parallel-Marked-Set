@@ -11,7 +11,7 @@ The first **12 milestones** build the access model, exact discrimination criteri
 | [M13](#m13-reducing-a-general-probe)–[M18](#m18-finite-optimality-with-several-marks) | An exact finite characterization and its feasible probes |
 | [M19](#m19-the-lower-edge-of-the-grid)–[M23](#m23-the-fixed-r-query-law) | Lower bound, parity grid, and the fixed-weight law |
 | [M24](#m24-equivariance-of-a-layer-map)–[M26](#m26-lossless-readout-and-resources) | Schur sectors, exact decoding, and circuit cost |
-| [M27](#m27-tracing-out-a-queried-port)–[M30](#m30-what-recovery-requires) | Lost branches, protected memory, and coherence |
+| [M27](#m27-tracing-out-a-queried-port)–[M30](#m30-what-recovery-requires) | Lost branches, the flagged query law, and protected memory |
 
 ## Phase I — Background and preliminaries
 
@@ -345,13 +345,13 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Central question.** How does the scalar parity moment method change after loss?
 
-**Understanding target.** Group survivor tuples by parity and retain the hidden address indices in a Gram matrix. Derive the common matrix ratios for five addresses and the bound on each lost-port rank. Follow the forced repeated-tuple weights to the no-quantum-memory obstruction.
+**Understanding target.** From the diagonal same-address overlaps, derive the two occupancy moments and the restriction at half as many calls as addresses. At five addresses, group survivor pairs by parity and retain the hidden address indices in each Gram matrix. Use its rank and the forced repeated-tuple weights to derive the no-quantum-memory obstruction.
 
 **Prerequisites.** [M07](#m07-differences-between-candidates), [M15](#m15-the-exact-moment-program), [M27](#m27-tracing-out-a-queried-port).
 
-**Conceptual connection.** A protected tag of dimension d supplies two copies of its space for each distinct pair of survivor addresses. The Gram matrix carries branch coherences in addition to its diagonal probabilities.
+**Conceptual connection.** The diagonal entries constrain the call budget even with arbitrary protected memory. At five addresses, a protected tag of dimension d supplies two copies of its space for each distinct survivor pair. The full Gram matrices constrain d.
 
-**Canonical sources.** [Gram identities and converse](../science/flagged-erasure.md#the-gram-identities-at-five-addresses) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
+**Canonical sources.** [Flagged query law](../science/flagged-query-law.md#converse-and-the-boundary-at-half-the-addresses) · [Gram identities](../science/flagged-erasure.md#the-gram-identities-at-five-addresses) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
 
 ### M29 Constructing the protected qutrit probe
 
@@ -369,10 +369,10 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Central question.** When do label recovery and coherent recovery have different memory costs?
 
-**Understanding target.** Reconstruct the lossless result from the oracle model to the Schur readout, then state the exact five-address flagged-loss guarantees. Explain why coherent decoding requires the erased port to be independent of the logical input and why this forces three protected levels. Identify the open qubit case for classical identification.
+**Understanding target.** Compare the lossless and one-erasure singleton query minima. Verify the orbit weights in one residue class and show that the modular tag allows coherent recovery at that budget. At five addresses, explain why the lost port's independence from the logical input forces three protected levels and identify the open qubit case for exact label recovery.
 
 **Prerequisites.** [M12](#m12-the-complete-one-round-problem), [M23](#m23-the-fixed-r-query-law), [M26](#m26-lossless-readout-and-resources), [M28](#m28-matrix-valued-parity-constraints), [M29](#m29-constructing-the-protected-qutrit-probe).
 
 **Conceptual connection.** The lossless layer and the lossy receiver use the same ordinary phase oracle. Their exactness conditions are applied to different accessible subsystems. Delayed continuous-phase retrieval uses the same partial trace with a channel-valued success criterion.
 
-**Canonical sources.** [Lossless model](../science/model.md) · [Coherent recovery](../science/flagged-erasure.md#coherent-recovery-costs-exactly-one-qutrit) · [Watrous §§2.2, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
+**Canonical sources.** [Lossless model](../science/model.md) · [Flagged probe and receiver](../science/flagged-query-law.md#probe-and-receiver) · [Qutrit coherent recovery](../science/flagged-erasure.md#coherent-recovery-costs-exactly-one-qutrit) · [Watrous §§2.2, 3.1](WATROUS_BRIDGE.md#what-changes-the-call-budget)

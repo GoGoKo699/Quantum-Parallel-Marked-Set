@@ -1,8 +1,13 @@
 # Exact parallel search after one flagged erasure
 
-[Repository](../README.md) · [Lossless model](model.md) · [Verification](../verification/README.md#flagged-erasure)
+[Repository](../README.md) · [Lossless model](model.md) · [Exact flagged query budget](flagged-query-law.md) · [Verification](../verification/README.md#flagged-erasure)
 
 For five addresses, three simultaneous calls are necessary and sufficient when one arbitrary port is erased. A protected qutrit suffices, and exact identification requires protected quantum memory. Whether a protected qubit suffices for exact classical identification remains open. For the stronger task of coherently recovering superpositions of the five queried states, a qutrit is optimal. For six or more addresses, three calls fail for every protected memory dimension.
+
+The [general query law](flagged-query-law.md) solves the singleton query budget
+after one erasure using an explicitly charged $`N`$-dimensional tag. The
+five-address analysis here resolves the smaller protected dimension for
+coherent recovery and bounds it for exact label recovery.
 
 ## Model
 
