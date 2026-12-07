@@ -1,0 +1,71 @@
+name: Revision hosted checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/revision-hosted-checks.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: Quantum-Parallel-Marked-Set
+            revision: 'ce545b94a3de1ffc7a9e8cf0f077553911988dda'
+            probe: science/flagged-query-law.md
+          - project: Photon-Distillation-Yield-Limits
+            revision: 'a54bb8d293eef5d56651ee4053ccb6b8f88042b8'
+            probe: science/OPTICAL_CONSTRUCTION.md
+          - project: Quantum-Markov-Stability
+            revision: '9f9feca6f987e11de5e339f9fb806dbfc64b381a'
+            probe: science/contraction.md
+    steps:
+      - name: Check out the exact scientific revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoGoKo699/${{ matrix.project }}
+          ref: ${{ matrix.revision }}
+          path: scientific
+          persist-credentials: false
+      - name: Check out the previously verified capture utilities
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoGoKo699/Quantum-Parallel-Marked-Set
+          ref: 8efbf9b394a920802bdaf41dfecd1b872710c819
+          path: helper-source
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned rendering packages
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" --no-audit --no-fund playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Capture the pinned GitHub pages
+        shell: bash
+        env:
+          PROJECT: ${{ matrix.project }}
+          REVISION: ${{ matrix.revision }}
+          PROBE: ${{ matrix.probe }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          scripts="$GITHUB_WORKSPACE/helper-source/verification/hosted_math"
+          base=(--root "$GITHUB_WORKSPACE/scientific" --repository "GoGoKo699/$PROJECT" --revision "$REVISION")
+          node "$scripts/probe_hosted_math.cjs" "${base[@]}" --page "$PROBE" --output "$RUNNER_TEMP/hosted-probe"
+      - name: Retain exact-source visual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-${{ matrix.project }}-${{ matrix.revision }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-full
+            ${{ runner.temp }}/hosted-first
+          if-no-files-found: error
+          retention-days: 14
