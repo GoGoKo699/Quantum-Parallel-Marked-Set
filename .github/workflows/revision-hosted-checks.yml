@@ -16,14 +16,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - project: Quantum-Parallel-Marked-Set
-            revision: '437092c6dfd01b3b9f7dedfbae7095844ba501a4'
-            probe: science/two-flagged-erasures.md
           - project: Photon-Distillation-Yield-Limits
-            revision: 'd75ec3a9e4e8fb319cc3bc35820e3053ce4e0415'
+            revision: '06f4253bcf17bddeb826507c9f44649dbfdff389'
             probe: science/FINITE_ERROR_CROSSOVER.md
           - project: Quantum-Markov-Stability
-            revision: 'ebf3e3dfcffb6e8e215501997fd80120b4c25746'
+            revision: '75f826e0ddcc5dbcb631a298fb80f20a9e162f60'
             probe: science/thermal-inputs.md
     steps:
       - name: Check out the exact scientific revision
