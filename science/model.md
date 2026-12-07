@@ -42,8 +42,15 @@ exact identification and coherent recovery. The
 [five-address construction](flagged-erasure.md#a-qutrit-construction)
 uses three calls and reduces the protected register to a qutrit. A qutrit is
 optimal for coherent recovery in that case. A protected qubit for exact label
-recovery remains open. The results in the preceding section assume that all
-queried ports reach the receiver.
+recovery remains open.
+
+[Two arbitrary flagged losses](two-flagged-erasures.md) require
+$`3N/4+O(1)`$ exact calls for a single mark. A tag of $`O(\log N)`$
+protected qubits attains the upper bound for exact label and coherent
+recovery. At fixed success probability $`p\in(0,1)`$, any fixed number
+of flagged losses yields the limiting call fraction $`(1-\sqrt{1-p})/2`$.
+The results in the preceding section assume that all queried ports reach
+the receiver.
 
 ## Comparisons within the model
 

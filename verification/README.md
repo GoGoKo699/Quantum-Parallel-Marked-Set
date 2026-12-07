@@ -45,3 +45,17 @@ call budget up to the predicted optimum and tests exact convex-hull
 membership for the two target moments. These checks cover all four residue
 classes. The [query-budget proof](../science/flagged-query-law.md) gives the
 all-size converse and construction.
+
+## Two flagged erasures
+
+```bash
+python3 verification/check_two_flagged_erasures.py
+```
+
+The standard-library checker verifies the constructive five moments with
+exact rational arithmetic for $`32\le N\le256`$ and checks two small orbit
+designs. It expands their hidden-address branches directly for every lost
+pair and checks the finite-field tag supports. It also compares the
+constant-Gram formula against direct sign counts in the all-distinct
+survivor experiment. The [two-loss proof](../science/two-flagged-erasures.md)
+gives the query bounds and the fixed-error limit.

@@ -2,6 +2,9 @@
 
 [Repository](../README.md) · [Erasure model](flagged-erasure.md#model) · [Verification](../verification/README.md#exact-query-budget-after-one-erasure)
 
+The [two-loss query law](two-flagged-erasures.md) shows how conditioning on
+two erased addresses changes the leading exact call count.
+
 There is one marked address among $`N`$ possibilities. Apply the bare phase
 oracle once to each of $`t`$ address registers in a single layer. An arbitrary
 register is traced out immediately after the layer, with only its position
@@ -71,9 +74,9 @@ t=\mathbb E[(t-2C)X]
  =N-(N-t)\mathbb E X.
 ```
 
-Thus $`\mathbb E X\le1`$. If $`t<(N-1)/2`$, then $`X>1`$ for every tuple.
+Thus $`\mathbb E X\le1`$. If $`t\lt(N-1)/2`$, then $`X\gt1`$ for every tuple.
 At $`t=(N-1)/2`$, the bound forces $`X=1`$ with probability one, inconsistent
-with $`\mathbb E X^2=N`$ for $`N>1`$.
+with $`\mathbb E X^2=N`$ for $`N\gt1`$.
 
 At $`t=N/2`$, the inequality $`X^2\le NX`$ gives $`\mathbb E X\ge1`$ and
 forces equality. A feasible probe is supported on $`X\in\{0,N\}`$, with
