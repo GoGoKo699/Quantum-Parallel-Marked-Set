@@ -17,14 +17,14 @@ jobs:
       matrix:
         include:
           - project: Quantum-Parallel-Marked-Set
-            revision: 'ce545b94a3de1ffc7a9e8cf0f077553911988dda'
-            probe: science/flagged-query-law.md
+            revision: '437092c6dfd01b3b9f7dedfbae7095844ba501a4'
+            probe: science/two-flagged-erasures.md
           - project: Photon-Distillation-Yield-Limits
-            revision: 'a54bb8d293eef5d56651ee4053ccb6b8f88042b8'
-            probe: science/OPTICAL_CONSTRUCTION.md
+            revision: 'd75ec3a9e4e8fb319cc3bc35820e3053ce4e0415'
+            probe: science/FINITE_ERROR_CROSSOVER.md
           - project: Quantum-Markov-Stability
-            revision: '9f9feca6f987e11de5e339f9fb806dbfc64b381a'
-            probe: science/contraction.md
+            revision: 'ebf3e3dfcffb6e8e215501997fd80120b4c25746'
+            probe: science/thermal-inputs.md
     steps:
       - name: Check out the exact scientific revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -57,7 +57,23 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           scripts="$GITHUB_WORKSPACE/helper-source/verification/hosted_math"
           base=(--root "$GITHUB_WORKSPACE/scientific" --repository "GoGoKo699/$PROJECT" --revision "$REVISION")
-          node "$scripts/probe_hosted_math.cjs" "${base[@]}" --page "$PROBE" --output "$RUNNER_TEMP/hosted-probe"
+          pages=()
+          if [[ "$PROJECT" == "Photon-Distillation-Yield-Limits" ]]; then
+            while IFS= read -r page; do
+              pages+=(--page "$page")
+            done < <(git -C "$GITHUB_WORKSPACE/scientific" ls-files '*.md' '*.markdown' '*.mdown' '*.mkdn' '*.mkd' | awk '!/^archive\//')
+          fi
+          capture=(node "$scripts/capture_hosted_math.cjs" "${base[@]}" "${pages[@]}")
+          if "${capture[@]}" --output "$RUNNER_TEMP/hosted-full"; then
+            exit 0
+          fi
+          report="$RUNNER_TEMP/hosted-full/hosted-report.json"
+          if test -f "$report" && grep -q 'transport_failure: Error: HTTP 50[234]' "$report"; then
+            mv "$RUNNER_TEMP/hosted-full" "$RUNNER_TEMP/hosted-first"
+            "${capture[@]}" --resume-from "$RUNNER_TEMP/hosted-first" --output "$RUNNER_TEMP/hosted-full"
+          else
+            exit 1
+          fi
       - name: Retain exact-source visual evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
