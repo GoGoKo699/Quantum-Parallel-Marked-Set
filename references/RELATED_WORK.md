@@ -44,3 +44,18 @@ from conditioning on the address at the lost port and averages over pairs
 containing that address. The resulting occupancy constraint controls the
 query overhead even with unrestricted protected memory. The tagged construction
 uses the same hidden-branch expansion as the finite qutrit problem.
+
+The [two-loss law](../science/two-flagged-erasures.md) introduces collision
+moments by conditioning on a pair of lost ports. These force a leading
+call fraction one quarter higher than in the one-loss account, even with
+unrestricted protected memory. The result uses the same single parallel
+oracle layer as Wu and Duan. Knill and Laflamme supply the general coherent
+recovery criterion. The two field checks and the occupancy construction
+specify how to meet that criterion at the stated query budget.
+
+[Eldar, Megretski and Verghese](https://arxiv.org/abs/quant-ph/0211111)
+establish square-root-measurement optimality for geometrically uniform pure
+state ensembles. The [fixed-error comparison](../science/two-flagged-erasures.md#fixed-error-recovery)
+uses the constant-Gram case and proves its measurement formula directly.
+The query analysis bounds the allowed Gram entry and constructs the
+survivor ensemble after loss.

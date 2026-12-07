@@ -16,6 +16,10 @@ Scientific routes
 - science/flagged-query-law.md: exact singleton query threshold after one
   flagged port loss, two occupancy moments, orbit probes and a tagged
   exact decoder. The converse permits arbitrary protected memory.
+- science/two-flagged-erasures.md: five occupancy moments after two flagged
+  port losses, a 3N/4+O(1) exact query law, two finite-field tags and exact
+  coherent recovery. The fixed-error comparison permits any fixed
+  number of losses and concerns label identification.
 - science/flagged-erasure.md: exact model after one flagged port loss, Gram
   constraints, qutrit construction and coherent-memory optimum. For classical
   identification, a protected qubit remains open at five addresses.
@@ -34,9 +38,9 @@ Read the model before comparing with a bit oracle, controlled phase access,
 multi-round enumeration or a circuit-depth benchmark. The finite program
 covers every supplied admissible cardinality. The Laguerre expansion takes
 the large-address limit at a fixed number of marks. For balanced weight,
-complementary sets implement the same phase channel. The flagged-erasure
-query law uses the same bare oracle, immediate loss and an explicitly charged
-N-dimensional protected tag. It gives the same query count for exact classical
-and coherent recovery with unrestricted protected dimension. The qutrit result
-concerns protected dimension at five addresses. For related continuous-phase
-retrieval, see Quantum-Phase-Gate-Erasure/science/flagged-search.md.
+complementary sets implement the same phase channel. The one-loss exact probe
+uses an N-dimensional protected tag. The two-loss exact probe uses two
+protected field elements. Both give the same query count for exact classical
+and coherent recovery with unrestricted protected dimension. The qutrit
+result concerns protected dimension at five addresses. For related
+continuous-phase retrieval, see Quantum-Phase-Gate-Erasure/science/flagged-search.md.

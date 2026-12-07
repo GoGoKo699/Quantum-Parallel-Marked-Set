@@ -1,6 +1,6 @@
 # From Watrous to exact marked-set recovery
 
-**Educational anchor.** John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018. [Author’s chapter downloads](https://cs.uwaterloo.ca/~watrous/TQI/) · [Publisher](https://doi.org/10.1017/9781316848142)
+**Educational anchor.** John Watrous, *The Theory of Quantum Information*, Cambridge University Press, 2018. [Author’s chapter downloads](https://jhwatrous.github.io/books-and-courses.html) · [Publisher](https://doi.org/10.1017/9781316848142)
 
 | Read | Carry into the project |
 | --- | --- |
@@ -84,6 +84,19 @@ diagonal equations. Tagging the sum of the addresses modulo the address count
 handles the off-diagonal branch overlaps. Use the explicit orbit weights to
 construct the perfect-discrimination measurement and compare the exact call
 budget with the lossless result. [Flagged query law](../science/flagged-query-law.md)
+
+After two losses, distinguish branches with equal hidden addresses from
+those with distinct hidden addresses. Summing over the hidden pair gives
+new constraints weighted by the number of collisions. Use §2.1.3 for the
+partial trace and §3.1 for exact support discrimination. Two protected field
+sums separate different hidden tuples given the survivors and preserve
+phase coherence across the marked states. [Two-loss moments and receiver](../science/two-flagged-erasures.md)
+
+For fixed-error identification, use §3.1.2 to compare the success of the
+square-root measurement with a feasible dual operator. The common Gram
+entry gives the receiver's success and shows why any fixed number of lost
+ports leaves the leading fixed-error call fraction unchanged.
+[Fixed-error comparison](../science/two-flagged-erasures.md#fixed-error-recovery)
 
 ## The qutrit and coherent recovery
 

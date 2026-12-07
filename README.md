@@ -29,7 +29,7 @@ Two ingredients make the result operational. A coherent superposition of subsets
 
 Count every phase port, including padding. Budget the classical moment calculation, incidence and address storage, known gates and their precision using the [moment program](science/moment-design.md) and [receiver resource account](science/receiver.md#circuit-resources-and-precision). Exact readout uses ideal known rotations. A device implementation must also supply the parallel predicate ports and account for their costs.
 
-## One flagged query-port erasure
+## Flagged query-port erasures
 
 For one mark, suppose an arbitrary queried register is erased immediately
 after the layer and its position is flagged. The exact minimum is
@@ -49,6 +49,14 @@ the protected-qubit case still open. In either construction the flag selects
 a decoder acting on the surviving query registers and the protected tag.
 Every port counts as a call.
 
+With **two** arbitrary flagged losses, the exact call budget increases to
+$`3N/4+O(1)`$, with a proof that bounds the finite optimum within two calls
+for $`N\ge32`$. A probe with two finite-field tags attains the upper bound
+and preserves superpositions of queried mark states. Allowing a fixed
+nonzero error removes the leading effect of any fixed number of lost ports.
+For target success $`p\in(0,1)`$, the optimal call fraction tends to
+$`(1-\sqrt{1-p})/2`$. [Two-loss proof and fixed-error comparison](science/two-flagged-erasures.md)
+
 [Quantum Phase Gate Erasure](https://github.com/GoGoKo699/Quantum-Phase-Gate-Erasure/blob/main/science/flagged-search.md)
 uses the same hidden-branch expansion to study exact delayed retrieval of a
 continuous phase gate after flagged probe loss. Its retrieval task uses no
@@ -60,7 +68,8 @@ protected stored quantum register.
 - [Optimal probe design](science/moment-design.md) reduces exact recovery to finite moment matching and gives worked instances.
 - [Fixed-mark asymptotics](science/asymptotics.md) proves the Laguerre coefficient and the parity-grid construction.
 - [Schur decoder](science/receiver.md) gives the readout circuit and accounts for routing, workspace and gate precision.
-- [Flagged query budget](science/flagged-query-law.md) gives the singleton threshold, probe and receiver.
+- [One-loss query budget](science/flagged-query-law.md) gives the exact singleton threshold, probe and receiver.
+- [Two-loss query budget](science/two-flagged-erasures.md) gives the leading exact cost and the fixed-error comparison.
 - [Flagged-erasure memory](science/flagged-erasure.md) gives the five-address memory bounds and the qutrit construction.
 - [Related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib) trace the inherited ingredients and closest benchmarks.
 
@@ -70,11 +79,11 @@ The educational anchor is John Watrous's *The Theory of Quantum Information* (Ca
 
 ## Reproduce the finite checks
 
-Follow the [verification guide](verification/README.md) to check exact rational probes, query minima, decoder spectra, and the hidden-address branch Grams for both erasure constructions.
+Follow the [verification guide](verification/README.md) to check exact rational probes, query minima, decoder spectra, and the hidden-address branch Grams for the erasure constructions.
 
 ## Scope
 
-The query count charges every active phase-oracle port, including padding. Probe preparation, reversible address routing and collective readout also contribute to the circuit cost. The exact protocol uses ideal known rotations. The fixed-mark expansion takes the number of addresses to infinity with the number of marks held fixed. In the flagged-erasure extension, the protected register and its final access are separate resources, and the erased port still counts as a call.
+The query count charges every active phase-oracle port, including padding. Probe preparation, reversible address routing and collective readout also contribute to the circuit cost. The exact protocols use ideal known operations. The fixed-mark expansion takes the number of addresses to infinity with the number of marks held fixed. The flagged-erasure results charge each erased port and state the protected register separately.
 
 ## Purpose and contact
 
