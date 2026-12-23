@@ -62,4 +62,4 @@ A classical bit-query protocol that reads one membership bit per address needs $
 
 ## Proof route
 
-The oracle acts on an ordered query tuple depends only on the addresses occurring an odd number of times. Permutation symmetry then converts orthogonality into moment constraints on the number of odd addresses. The exact program solves those constraints on the available discrete grid. At fixed $`r`$, quadrature supplies both an obstruction and positive weights near the limiting endpoint. The decoder uses the same permutation symmetry to compress the known layer dependence into the spin magnetic register.
+The phase acquired by an ordered query tuple depends only on the addresses occurring an odd number of times. Permutation symmetry then converts orthogonality into moment constraints on the number of odd addresses. The exact program solves those constraints on the available discrete grid. At fixed $`r`$, quadrature supplies both an obstruction and positive weights near the limiting endpoint. The decoder uses the same permutation symmetry to compress the known layer dependence into the spin magnetic register.
