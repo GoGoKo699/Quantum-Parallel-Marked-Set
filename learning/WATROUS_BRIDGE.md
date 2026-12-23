@@ -4,6 +4,7 @@
 
 | Read | Carry into the project |
 | --- | --- |
+| §1.2.3, semidefinite programming | For counting after loss, absorb each branch’s amplitudes into its measurement effects to obtain linear constraints on positive matrices. |
 | §2.1, registers and states | Attach one register to each query port and a separate register to any stored workspace. Use §2.1.3 to expand a partial trace into lost-address branches. |
 | §2.2, quantum channels | View a bare phase call as conjugation by a diagonal unitary. Use §2.2.2 to describe the erased port as the environment of the channel to the receiver. |
 | §2.3, measurements | Construct a projective measurement onto mutually orthogonal output subspaces and include its complementary projector. |
@@ -11,7 +12,7 @@
 | §7.1, permutation-invariant vectors and operators | Use orbit averaging on address labels, then track which symmetry components a known receiver preserves. |
 
 The [30 milestones](MILESTONES.md) link these sections to the lossless results
-and their flagged-erasure extension.
+and their flagged-erasure extension. The last milestones also compare two lost ports when the count itself is unknown.
 
 ## Bare queries and exact discrimination
 
@@ -98,9 +99,23 @@ entry gives the receiver's success and shows why any fixed number of lost
 ports leaves the leading fixed-error call fraction unchanged.
 [Fixed-error comparison](../science/two-flagged-erasures.md#fixed-error-recovery)
 
+## What do two checksums recover?
+
+The [unknown-count problem](../science/weight-after-loss.md) uses a bit oracle. Use the port basis of addresses paired with either bit-flip eigenstate $`\lvert+\rangle`$ or $`\lvert-\rangle`$. Only the minus state picks up the input sign. The receiver must report the integer weight on every trial, and an error is allowed. All input strings are possible.
+
+Encode the eight address–response labels for four addresses as numbers from 1 to 8. For three ports, protect the sum of the labels and the sum weighted by port position, both modulo 11. Suppose ports 1 and 3 are erased, port 2 has label 2 and the protected sums are 0 and 8. Subtracting the survivor’s contributions leaves
+
+```math
+a_1+a_3=9,\qquad a_1+3a_3=4\pmod{11}.
+```
+
+Subtract to get $`2a_3=6\pmod{11}`$. The lost labels were $`a_3=3`$ and $`a_1=6`$. These identify a branch of the partial trace in §2.1.3. The input bits remain unknown. In a superposition, compute the differences coherently and read only the lost labels, so the surviving amplitudes within that branch can still interfere.
+
+Group tuples by the mask of addresses with an odd number of minus labels. Apply the discrimination framework of §3.1.2 in each branch, with one measurement effect per possible count. Let $`D`$ be diagonal with the square roots of the joint probabilities of the branch and each mask. Replacing each effect $`E_w`$ by $`D E_w D`$ makes their sum $`D^2`$. The [finite semidefinite program](../science/weight-after-loss.md) imposes this linear constraint using one probe distribution for all possible lost pairs. Inverting on the occupied support recovers the measurement. The checksums tell the receiver which measurement to use. This proves attainability without assuming that the flag discloses the labels or that every branch can distinguish all inputs perfectly.
+
 ## Why the fourth loss changes exact recovery
 
-Use §§2.1.3 and 3.1 again, this time with the erased ports as a single register. A branch specifies the address counts of the missing tuple. For example, a repeated letter A and a different letter B give weight proportional to $`c_A(c_A-1)c_B`$. When A and B are the candidate marks, multiply by their parity signs before summing. This is the source of the [third-degree equation](../science/three-flagged-erasures.md#nine-equations-for-three-losses) that a two-loss receiver never faces.
+Return to exact marked-set recovery with the bare phase oracle. Apply §§2.1.3 and 3.1 with the erased ports as a single register. A branch specifies the address counts of the missing tuple. For example, a repeated letter A and a different letter B give weight proportional to $`c_A(c_A-1)c_B`$. When A and B are the candidate marks, multiply by their parity signs before summing. This is the source of the [third-degree equation](../science/three-flagged-erasures.md#nine-equations-for-three-losses) that a two-loss receiver never faces.
 
 At four losses the receiver must handle two collisions in the same tuple. The [fourth-degree argument](../science/fixed-loss-threshold.md#what-the-fourth-loss-detects) combines three signed averages into a nonnegative expression, which rules out a fixed fractional saving. To see what a matching probe must accomplish, start with independent counts. Their sum fluctuates, but the layer must contain a fixed number of calls. Conditioning can reintroduce overlaps. The [probability correction](../science/fixed-loss-threshold.md#repairing-the-conditional-probabilities) cancels the residuals simultaneously for all symmetric differences. Return to §2.3 to turn the resulting orthogonal supports into an exact measurement. The moment bounds and the correction are derived here.
 

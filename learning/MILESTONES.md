@@ -1,6 +1,6 @@
 # 30 milestones for one-round marked-set recovery
 
-The first **12 milestones** build the access model, exact discrimination criterion, and symmetry tools. The next **18 milestones** develop the lossless probe and decoder, then follow what changes after flagged loss. The [Watrous bridge](WATROUS_BRIDGE.md) maps the reading from John Watrous’s *The Theory of Quantum Information* (Cambridge University Press, 2018).
+The first **12 milestones** build the access model, exact discrimination criterion, and symmetry tools. The next **18 milestones** develop the lossless probe and decoder, then follow what changes after flagged loss. The final comparison asks which parts of the receiver still work when the count itself is unknown. The [Watrous bridge](WATROUS_BRIDGE.md) maps the reading from John Watrous’s *The Theory of Quantum Information* (Cambridge University Press, 2018).
 
 ## Route through the project
 
@@ -11,7 +11,7 @@ The first **12 milestones** build the access model, exact discrimination criteri
 | [M13](#m13-reducing-a-general-probe)–[M18](#m18-finite-optimality-with-several-marks) | An exact finite characterization and its feasible probes |
 | [M19](#m19-the-lower-edge-of-the-grid)–[M23](#m23-the-fixed-r-query-law) | Lower bound, parity grid, and the fixed-weight law |
 | [M24](#m24-equivariance-of-a-layer-map)–[M26](#m26-lossless-readout-and-resources) | Schur sectors, exact decoding, and circuit cost |
-| [M27](#m27-tracing-out-a-queried-port)–[M30](#m30-what-recovery-requires) | Hidden branches, protected memory, and the threshold at four losses |
+| [M27](#m27-tracing-out-a-queried-port)–[M30](#m30-what-recovery-requires) | Hidden branches, protected memory, the threshold at four losses and a comparison with counting |
 
 ## Phase I — Background and preliminaries
 
@@ -47,9 +47,9 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Prerequisites.** [M01](#m01-the-unknown-marked-set), [M02](#m02-a-bare-phase-query).
 
-**Conceptual connection.** The project has exactly N valid addresses. A known phase reference would change the accessible operations and the complement argument.
+**Conceptual connection.** The project has exactly N valid addresses. A bit oracle supplies a response state with input-independent phase. This changes the complement argument and makes it possible to ask for the unknown count.
 
-**Canonical sources.** [Model and results](../science/model.md) · [Watrous §§2.1–2.3, 3.1](WATROUS_BRIDGE.md#bare-queries-and-exact-discrimination)
+**Canonical sources.** [Model and results](../science/model.md) · [Bit-oracle comparison](../science/weight-after-loss.md) · [Watrous §§2.1–2.3, 3.1](WATROUS_BRIDGE.md#bare-queries-and-exact-discrimination)
 
 ### M04 One layer and many calls
 
@@ -337,9 +337,9 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Prerequisites.** [M04](#m04-one-layer-and-many-calls), [M05](#m05-exact-discrimination), [M13](#m13-reducing-a-general-probe).
 
-**Conceptual connection.** Every lost-address branch contributes positively to a candidate state. Orthogonality of supports requires all cross-mark branch overlaps to vanish.
+**Conceptual connection.** Every lost-address branch contributes positively to a candidate state. Orthogonality of supports requires all cross-mark branch overlaps to vanish. With bounded error, each branch contributes to the total success with its original probability, even when its states overlap.
 
-**Canonical sources.** [Erasure model](../science/flagged-erasure.md#model) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
+**Canonical sources.** [Erasure model](../science/flagged-erasure.md#model) · [Branch probabilities for counting](../science/weight-after-loss.md) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
 
 ### M28 Matrix-valued parity constraints
 
@@ -357,22 +357,22 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Central question.** How does the receiver separate hidden tuples without learning the mark too early?
 
-**Understanding target.** At five addresses, trace the signed cancellations and cube-root phases in the protected qutrit probe. For several losses, show how the surviving ports and one field sum per lost port determine the hidden tuple. Explain why the same isometry preserves coherence between candidate labels.
+**Understanding target.** At five addresses, trace the signed cancellations and cube-root phases in the protected qutrit probe. For several losses, show how the surviving ports and one field sum per lost port determine the hidden tuple. Explain why the same isometry preserves coherence between candidate labels. For two erased bit-oracle ports, recover the missing address and response labels with two checksums and identify what remains unknown about the input.
 
 **Prerequisites.** [M26](#m26-lossless-readout-and-resources), [M27](#m27-tracing-out-a-queried-port), [M28](#m28-matrix-valued-parity-constraints).
 
-**Conceptual connection.** The qutrit example separates memory cost from call count. A general protected tag leaves only the matching hidden-tuple equations to solve.
+**Conceptual connection.** The qutrit example separates memory cost from call count. For exact search, the protected sums leave only the matching hidden-tuple equations to solve. For counting, the sums let the receiver implement a different measurement in each branch. This makes the finite optimization over branch measurements attainable.
 
-**Canonical sources.** [Qutrit construction](../science/flagged-erasure.md#a-qutrit-construction) · [General receiver](../science/fixed-loss-threshold.md#the-equations-seen-by-lost-ports) · [Watrous §§2.3, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
+**Canonical sources.** [Qutrit construction](../science/flagged-erasure.md#a-qutrit-construction) · [General receiver](../science/fixed-loss-threshold.md#the-equations-seen-by-lost-ports) · [Exact finite program for counting](../science/weight-after-loss.md) · [Watrous §§2.3, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
 
 ### M30 What recovery requires
 
 **Central question.** Why does the fourth lost port remove the leading saving only when the task demands certainty?
 
-**Understanding target.** Compare the exact one-mark fractions from zero through four losses. Explain how three losses constrain even and odd repetitions and why a fourth tests two collisions together. Describe how restoring zero overlaps after conditioning gives the upper limit for every fixed positive mark count. Contrast the fixed-error result for one mark.
+**Understanding target.** Compare the exact one-mark fractions from zero through four losses. Explain how three losses constrain even and odd repetitions and why a fourth tests two collisions together. Describe how restoring zero overlaps after conditioning gives the upper limit for every fixed positive mark count. Contrast the fixed-error result for one mark. Explain why that result cannot predict the probability of returning the unknown count after two losses.
 
 **Prerequisites.** [M12](#m12-the-complete-one-round-problem), [M23](#m23-the-fixed-r-query-law), [M26](#m26-lossless-readout-and-resources), [M28](#m28-matrix-valued-parity-constraints), [M29](#m29-a-protected-qutrit-and-a-general-receiver).
 
-**Conceptual connection.** Exact readout requires orthogonality for each hidden branch, however unlikely. A fixed allowed error permits a small chance of losing the mark. Both results charge every phase port and distinguish protected storage from known-gate complexity.
+**Conceptual connection.** Exact readout requires orthogonality for each hidden branch, however unlikely. A fixed allowed error permits a small chance of losing the mark. Both results charge every phase port and distinguish protected storage from known-gate complexity. At $`\lfloor 3n/5\rfloor`$ calls on $`n`$ addresses with two losses, one-mark identification approaches certainty. For a bit oracle with all strings allowed, the same checksum method makes the finite counting program attainable, yet the optimal worst-case count success tends to $`0.77113746\ldots`$.
 
-**Canonical sources.** [Two losses and fixed error](../science/two-flagged-erasures.md) · [Three-loss balance](../science/three-flagged-erasures.md) · [Four losses and beyond](../science/fixed-loss-threshold.md) · [Watrous §§2.1, 3.1 and branch constraints](WATROUS_BRIDGE.md#why-the-fourth-loss-changes-exact-recovery)
+**Canonical sources.** [Two losses and fixed error](../science/two-flagged-erasures.md) · [Three-loss balance](../science/three-flagged-erasures.md) · [Four losses and beyond](../science/fixed-loss-threshold.md) · [Unknown count after two losses](../science/weight-after-loss.md) · [Watrous §§2.1, 3.1 and branch constraints](WATROUS_BRIDGE.md#why-the-fourth-loss-changes-exact-recovery)
