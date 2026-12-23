@@ -6,6 +6,8 @@ The oracle flips the phase of each marked address. All calls act at once on sepa
 
 **Losing four query ports removes the leading saving.** If arbitrary ports disappear just after the oracle layer, the receiver knows their positions. With one mark and three lost ports, exact recovery needs about 93.5% as many calls as addresses. With four or more fixed losses the fraction tends to one, even with unrestricted protected memory. [Fixed-loss theorem](science/fixed-loss-threshold.md)
 
+**When the count itself is unknown**, [Quantum Hamming Weight Query Depth](https://github.com/GoGoKo699/Quantum-Hamming-Weight-Query-Depth) gives a different answer. With three bit-oracle calls per five input bits and two flagged losses, the optimal worst-case probability of reporting the count tends to **0.771137464**. Here [two protected checksums](science/weight-after-loss.md) turn that problem into an exact finite optimization. They recover the lost address and response labels without measuring the parity mask.
+
 | Case | Exact one-round result |
 |---|---|
 | One mark, $`N\ge4`$ addresses | $`\left\lceil(N-\sqrt{N})/2\right\rceil`$ calls |
@@ -85,6 +87,7 @@ protected stored quantum register.
 - [Schur decoder](science/receiver.md) gives the readout circuit and accounts for routing, workspace and gate precision.
 - [One-loss query budget](science/flagged-query-law.md) gives the exact singleton threshold, probe and receiver.
 - [Two-loss query budget](science/two-flagged-erasures.md) gives the leading exact cost and the fixed-error comparison.
+- [Unknown Hamming weight](science/weight-after-loss.md) extends the two protected sums to ordinary bit calls and proves the finite optimization for two losses.
 - [Three-loss query budget](science/three-flagged-erasures.md) derives the sharp constant and gives a finite eight-address probe.
 - [Fixed-loss threshold](science/fixed-loss-threshold.md) proves the fourth-loss obstruction and the matching construction for every fixed positive mark count.
 - [Flagged-erasure memory](science/flagged-erasure.md) gives the five-address memory bounds and the qutrit construction.

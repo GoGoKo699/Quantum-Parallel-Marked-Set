@@ -31,7 +31,10 @@ $`s_a=(-1)^{c_a}`$, and let $`K`$ count odd multiplicities. Write $`C`$ for
 the sum of those odd multiplicities, and define
 
 ```math
-X=\sum_a s_a=N-2K,\qquad U=\sum_a c_a s_a=t-2C,\qquad
+X=\sum_a s_a=N-2K,\qquad U=\sum_a c_a s_a=t-2C,
+```
+
+```math
 D=\sum_a c_a(c_a-1),\qquad V=\sum_a c_a(c_a-1)s_a .
 ```
 

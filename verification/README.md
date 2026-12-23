@@ -60,6 +60,26 @@ constant-Gram formula against direct sign counts in the all-distinct
 survivor experiment. The [two-loss proof](../science/two-flagged-erasures.md)
 gives the query bounds and the fixed-error limit.
 
+## Hamming weight after two losses
+
+```bash
+python3 verification/check_weight_after_loss.py
+```
+
+The [counting problem](../science/weight-after-loss.md) uses an address and a
+response qubit in each port. The standard-library check verifies a feasible
+semidefinite program witness with success one for a single bit, three calls
+and any two lost ports. It then enumerates the padded probe for seven bits
+and four calls using rational arithmetic.
+
+All six pairs give the same joint law on masks and lost letters. For the
+99 masks and 8,106 ordered tuples, the probability of two distinct minus
+addresses is $`73/99`$. The check compares each of these branch masses with
+the falling-factorial formula. The sum and position-weighted sum modulo
+17 recover both lost letters in all 48,636 cases. The sum alone admits two
+different masks for the same surviving word at every pair of loss positions.
+This tests one choice of checksum and gives no lower bound on memory.
+
 ## Fixed-loss threshold
 
 ```bash
