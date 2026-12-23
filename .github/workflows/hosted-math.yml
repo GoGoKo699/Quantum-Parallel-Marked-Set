@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '4ce898a0e0d09a78259050fd9e1a8a0f0a20ff5d'
+      CAPTURE_REVISION: 'a82394af5e5d9af182d39899819a7fc2d35b62bb'
       PROOF_PAGE: 'science/three-flagged-erasures.md'
     steps:
       - name: Check out validation helper source
