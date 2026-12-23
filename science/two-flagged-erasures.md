@@ -22,6 +22,8 @@ instead costs $`N/2+O(1)`$ calls. For any fixed number of flagged losses and
 fixed target success $`0\lt p\lt1`$, the optimal number of calls divided by
 $`N`$ tends to $`(1-\sqrt{1-p})/2`$.
 
+A third erased port can reveal a repeated address and a different address together. The [three-loss law](three-flagged-erasures.md) prices this extra constraint. The [fixed-loss theorem](fixed-loss-threshold.md) explains why a fourth loss raises the limiting exact fraction to one.
+
 ## Five occupancy moments
 
 For a tuple, let $`c_a`$ be the multiplicity of address $`a`$, let

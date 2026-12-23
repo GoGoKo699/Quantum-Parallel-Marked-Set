@@ -11,7 +11,7 @@ The first **12 milestones** build the access model, exact discrimination criteri
 | [M13](#m13-reducing-a-general-probe)–[M18](#m18-finite-optimality-with-several-marks) | An exact finite characterization and its feasible probes |
 | [M19](#m19-the-lower-edge-of-the-grid)–[M23](#m23-the-fixed-r-query-law) | Lower bound, parity grid, and the fixed-weight law |
 | [M24](#m24-equivariance-of-a-layer-map)–[M26](#m26-lossless-readout-and-resources) | Schur sectors, exact decoding, and circuit cost |
-| [M27](#m27-tracing-out-a-queried-port)–[M30](#m30-what-recovery-requires) | Hidden branches, one- and two-loss query laws, and protected memory |
+| [M27](#m27-tracing-out-a-queried-port)–[M30](#m30-what-recovery-requires) | Hidden branches, protected memory, and the threshold at four losses |
 
 ## Phase I — Background and preliminaries
 
@@ -353,26 +353,26 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Canonical sources.** [One-loss moments](../science/flagged-query-law.md#two-moments-from-the-lost-address-branches) · [Two-loss moments](../science/two-flagged-erasures.md#five-occupancy-moments) · [Gram identities](../science/flagged-erasure.md#the-gram-identities-at-five-addresses) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
 
-### M29 Constructing the protected qutrit probe
+### M29 A protected qutrit and a general receiver
 
-**Central question.** How does a three-level tag separate the hidden-address rows?
+**Central question.** How does the receiver separate hidden tuples without learning the mark too early?
 
-**Understanding target.** Trace the symmetric repeated-address rows, the antisymmetric component on distinct triples, and the cube-root phase choices. Verify why equal surviving addresses require signed cancellation and why the tag gives exact mark supports.
+**Understanding target.** At five addresses, trace the signed cancellations and cube-root phases in the protected qutrit probe. For several losses, show how the surviving ports and one field sum per lost port determine the hidden tuple. Explain why the same isometry preserves coherence between candidate labels.
 
 **Prerequisites.** [M26](#m26-lossless-readout-and-resources), [M27](#m27-tracing-out-a-queried-port), [M28](#m28-matrix-valued-parity-constraints).
 
-**Conceptual connection.** The table of known tag phases is a finite constructive certificate. Its orthogonal supports give a fixed receiver for each loss flag.
+**Conceptual connection.** The qutrit example separates memory cost from call count. A general protected tag leaves only the matching hidden-tuple equations to solve.
 
-**Canonical sources.** [Qutrit construction](../science/flagged-erasure.md#a-qutrit-construction) · [Exact checks](../verification/README.md#flagged-erasure) · [Watrous §§2.3, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
+**Canonical sources.** [Qutrit construction](../science/flagged-erasure.md#a-qutrit-construction) · [General receiver](../science/fixed-loss-threshold.md#the-equations-seen-by-lost-ports) · [Watrous §§2.3, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
 
 ### M30 What recovery requires
 
-**Central question.** How do the number of losses and the requested guarantee change the resources?
+**Central question.** Why does the fourth lost port remove the leading saving only when the task demands certainty?
 
-**Understanding target.** Compare the exact lossless, one-loss and two-loss budgets. Derive the two-loss lower bound from the excess odd multiplicities and verify why two field sums suffice for coherent recovery. Explain why the fixed-error success law has the same leading call fraction with any fixed number of losses. At five addresses, identify the protected-memory gap between coherent recovery and the bounds for exact label recovery.
+**Understanding target.** Compare the exact one-mark fractions from zero through four losses. Explain how three losses constrain even and odd repetitions and why a fourth tests two collisions together. Describe how restoring zero overlaps after conditioning gives the upper limit for every fixed positive mark count. Contrast the fixed-error result for one mark.
 
-**Prerequisites.** [M12](#m12-the-complete-one-round-problem), [M23](#m23-the-fixed-r-query-law), [M26](#m26-lossless-readout-and-resources), [M28](#m28-matrix-valued-parity-constraints), [M29](#m29-constructing-the-protected-qutrit-probe).
+**Prerequisites.** [M12](#m12-the-complete-one-round-problem), [M23](#m23-the-fixed-r-query-law), [M26](#m26-lossless-readout-and-resources), [M28](#m28-matrix-valued-parity-constraints), [M29](#m29-a-protected-qutrit-and-a-general-receiver).
 
-**Conceptual connection.** The same ordinary phase oracle gives different query laws as the receiver loses access to ports. Exact coherent recovery also requires the environment to keep the same state for every logical input. That requirement fixes the qutrit cost in the five-address witness.
+**Conceptual connection.** Exact readout requires orthogonality for each hidden branch, however unlikely. A fixed allowed error permits a small chance of losing the mark. Both results charge every phase port and distinguish protected storage from known-gate complexity.
 
-**Canonical sources.** [Lossless model](../science/model.md) · [One-loss receiver](../science/flagged-query-law.md#probe-and-receiver) · [Two-loss query law](../science/two-flagged-erasures.md) · [Qutrit coherent recovery](../science/flagged-erasure.md#coherent-recovery-costs-exactly-one-qutrit) · [Watrous §§2.2, 3.1](WATROUS_BRIDGE.md#what-changes-the-call-budget)
+**Canonical sources.** [Two losses and fixed error](../science/two-flagged-erasures.md) · [Three-loss balance](../science/three-flagged-erasures.md) · [Four losses and beyond](../science/fixed-loss-threshold.md) · [Watrous §§2.1, 3.1 and branch constraints](WATROUS_BRIDGE.md#why-the-fourth-loss-changes-exact-recovery)

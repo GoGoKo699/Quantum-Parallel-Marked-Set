@@ -98,6 +98,12 @@ entry gives the receiver's success and shows why any fixed number of lost
 ports leaves the leading fixed-error call fraction unchanged.
 [Fixed-error comparison](../science/two-flagged-erasures.md#fixed-error-recovery)
 
+## Why the fourth loss changes exact recovery
+
+Use §§2.1.3 and 3.1 again, this time with the erased ports as a single register. A branch specifies the address counts of the missing tuple. For example, a repeated letter A and a different letter B give weight proportional to $`c_A(c_A-1)c_B`$. When A and B are the candidate marks, multiply by their parity signs before summing. This is the source of the [third-degree equation](../science/three-flagged-erasures.md#nine-equations-for-three-losses) that a two-loss receiver never faces.
+
+At four losses the receiver must handle two collisions in the same tuple. The [fourth-degree argument](../science/fixed-loss-threshold.md#what-the-fourth-loss-detects) combines three signed averages into a nonnegative expression, which rules out a fixed fractional saving. To see what a matching probe must accomplish, start with independent counts. Their sum fluctuates, but the layer must contain a fixed number of calls. Conditioning can reintroduce overlaps. The [probability correction](../science/fixed-loss-threshold.md#repairing-the-conditional-probabilities) cancels the residuals simultaneously for all symmetric differences. Return to §2.3 to turn the resulting orthogonal supports into an exact measurement. The moment bounds and the correction are derived here.
+
 ## The qutrit and coherent recovery
 
 For each distinct survivor pair, the two rows with repeated addresses use

@@ -52,6 +52,8 @@ of flagged losses yields the limiting call fraction $`(1-\sqrt{1-p})/2`$.
 The results in the preceding section assume that all queried ports reach
 the receiver.
 
+With three arbitrary flagged losses and one mark, the exact call fraction tends to $`1/2+1/[2(1+a_*)]`$ where $`a_*=(\sqrt{6985}-37)/312`$. The [three-loss argument](three-flagged-erasures.md) balances two different patterns of repeated queries. With any fixed $`L\ge4`$ losses and any fixed positive supplied mark count the minimum is $`N+o(N)`$. The [fixed-loss proof](fixed-loss-threshold.md) gives a matching receiver using $`L`$ protected field elements, with a separate classical probability calculation and ideal known state preparation and decoding. The lossless Schur circuit cost applies to the intact layer. Efficient circuit costs for the general fixed-loss construction remain open.
+
 ## Comparisons within the model
 
 For **product probes across query ports**, a necessary condition for recovery is to distinguish every pair $`C\cup\{i\},C\cup\{j\}`$, where $`i\ne j`$ and $`C`$ avoids both addresses. The pair induces exactly the single-mark relative diagonal unitary, regardless of $`C`$. The pair conditions used in [Wu and Duan's product-state lower bound](../references/RELATED_WORK.md#exact-parallel-search) therefore apply, giving an asymptotic lower bound of $`2N/3+o(N)`$ for product probes. One can also convert any product probe with local ancillas into a product of address-only pure probes with the same overlap factors, by keeping the address marginal probabilities as squared amplitudes. The full-set task inherits this lower bound. For fixed $`r`$ the entangled procedure uses asymptotically at most three quarters of the calls required by any such probe.
@@ -60,4 +62,4 @@ A classical bit-query protocol that reads one membership bit per address needs $
 
 ## Proof route
 
-The oracle acts on an ordered query tuple depends only on the addresses occurring an odd number of times. Permutation symmetry then converts orthogonality into moment constraints on the number of odd addresses. The exact program solves those constraints on the available discrete grid. At fixed $`r`$, quadrature supplies both an obstruction and positive weights near the limiting endpoint. The decoder uses the same permutation symmetry to compress the known layer dependence into the spin magnetic register.
+The phase acquired by an ordered query tuple depends only on the addresses occurring an odd number of times. Permutation symmetry then converts orthogonality into moment constraints on the number of odd addresses. The exact program solves those constraints on the available discrete grid. At fixed $`r`$, quadrature supplies both an obstruction and positive weights near the limiting endpoint. The decoder uses the same permutation symmetry to compress the known layer dependence into the spin magnetic register.

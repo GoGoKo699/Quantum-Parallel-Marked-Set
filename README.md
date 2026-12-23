@@ -1,8 +1,10 @@
 # Quantum Parallel Marked Set
 
-**How many simultaneous phase queries recover every marked address with certainty?** An entangled probe and a Schur-transform decoder attain the optimum in one oracle round when the number of marks is supplied.
+**How many simultaneous phase queries recover every marked address with certainty?** When all ports reach the receiver and the number of marks is supplied, an entangled probe and a Schur-transform decoder attain the optimum in one oracle round.
 
 The oracle flips the phase of each marked address. All calls act at once on separate address registers. The output is the complete set of marked addresses.
+
+**Losing four query ports removes the leading saving.** If arbitrary ports disappear just after the oracle layer, the receiver knows their positions. With one mark and three lost ports, exact recovery needs about 93.5% as many calls as addresses. With four or more fixed losses the fraction tends to one, even with unrestricted protected memory. [Fixed-loss theorem](science/fixed-loss-threshold.md)
 
 | Case | Exact one-round result |
 |---|---|
@@ -30,6 +32,19 @@ Two ingredients make the result operational. A coherent superposition of subsets
 Count every phase port, including padding. Budget the classical moment calculation, incidence and address storage, known gates and their precision using the [moment program](science/moment-design.md) and [receiver resource account](science/receiver.md#circuit-resources-and-precision). Exact readout uses ideal known rotations. A device implementation must also supply the parallel predicate ports and account for their costs.
 
 ## Flagged query-port erasures
+
+Let the number of lost ports stay fixed as the number of addresses grows. Every erased port still costs one call. For **one mark**, the exact minimum divided by the address count has the following limits.
+
+| Lost ports | Limiting fraction | Decisive condition |
+|---|---:|---|
+| Zero or one | 1/2 | Parity of the address counts |
+| Two | 3/4 | Repeated addresses in the lost pair |
+| Three | 0.935053835… | [Balance between even and odd repetitions](science/three-flagged-erasures.md) |
+| Four or more | 1 | [Joint constraints on two collisions](science/fixed-loss-threshold.md#what-the-fourth-loss-detects) |
+
+The last line holds for **any fixed positive number of marks**. To approach one call per address, choose random counts whose signed moments vanish, condition on the call total and adjust the probabilities to restore exact orthogonality. Prepare their coherent superposition and keep one protected field sum per lost port. The receiver uses those sums and the surviving addresses to recover the marked set coherently. This [construction](science/fixed-loss-threshold.md#an-exact-construction-near-one-call-per-address) uses logarithmically many protected qubits at fixed loss count. Its proof does not give a practical gate budget.
+
+### Finite budgets and fixed error
 
 For one mark, suppose an arbitrary queried register is erased immediately
 after the layer and its position is flagged. The exact minimum is
@@ -70,6 +85,8 @@ protected stored quantum register.
 - [Schur decoder](science/receiver.md) gives the readout circuit and accounts for routing, workspace and gate precision.
 - [One-loss query budget](science/flagged-query-law.md) gives the exact singleton threshold, probe and receiver.
 - [Two-loss query budget](science/two-flagged-erasures.md) gives the leading exact cost and the fixed-error comparison.
+- [Three-loss query budget](science/three-flagged-erasures.md) derives the sharp constant and gives a finite eight-address probe.
+- [Fixed-loss threshold](science/fixed-loss-threshold.md) proves the fourth-loss obstruction and the matching construction for every fixed positive mark count.
 - [Flagged-erasure memory](science/flagged-erasure.md) gives the five-address memory bounds and the qutrit construction.
 - [Related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib) trace the inherited ingredients and closest benchmarks.
 

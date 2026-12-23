@@ -59,3 +59,17 @@ pair and checks the finite-field tag supports. It also compares the
 constant-Gram formula against direct sign counts in the all-distinct
 survivor experiment. The [two-loss proof](../science/two-flagged-erasures.md)
 gives the query bounds and the fixed-error limit.
+
+## Fixed-loss threshold
+
+```bash
+python3 verification/check_fixed_loss_threshold.py
+```
+
+The standard-library check uses integer and rational arithmetic.
+
+* For 10 addresses and nine calls it independently builds the direct three-loss overlaps by assigning hidden letters to distinct addresses. Their row space and that of the nine reduced moments both have rank nine, as does the stacked matrix. At eight addresses and eight calls it checks both forms on the seven listed profiles.
+* It brackets the quadratic vertex that selects twelve equal fractions and checks the rank of the fifteen limiting vectors at $`a=0.14`$. It verifies the alternating-node cancellations through degree eight for three node spacings.
+* For seven addresses, three marks, four losses and 28 calls, it starts from independent binomial counts with eight trials and fair success probability. It conditions on the total and checks that the initial overlap means are nonzero as a vector. The program selects independent rows for the correction, then verifies positivity and **all** matching hidden-tuple equations for difference sizes two, four and six. Expect 289 histograms and 48 overlap rows of rank 46.
+
+The last example uses a small, equally spaced alphabet to isolate the correction step. The [near-unit call fraction](../science/fixed-loss-threshold.md#an-exact-construction-near-one-call-per-address) uses widely spaced large counts. Its positivity guarantee applies at sufficiently large address counts for each fixed choice of parameters. The [three-loss proof](../science/three-flagged-erasures.md) supplies the asymptotic converse and the exact-feasibility argument beyond the finite tests.
