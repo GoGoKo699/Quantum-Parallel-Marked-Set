@@ -20,6 +20,14 @@ Scientific routes
   port losses, a 3N/4+O(1) exact query law, two finite-field tags and exact
   coherent recovery. The fixed-error comparison permits any fixed
   number of losses and concerns label identification.
+- science/three-flagged-erasures.md: nine hidden-tuple equations, sharp
+  one-mark limiting call fraction 0.935053835... and a proof that the
+  limiting distributions yield exact finite probes above that fraction.
+- science/fixed-loss-threshold.md: general signed-moment criterion, coherent
+  decoder and four-loss lower bound. For fixed L >= 4 and any fixed
+  positive mark count the optimum is N + o(N). Read the exact correction
+  of the conditional law before using the construction. The limit gives
+  no guarantee for growing loss counts or efficient gate synthesis.
 - science/flagged-erasure.md: exact model after one flagged port loss, Gram
   constraints, qutrit construction and coherent-memory optimum. For classical
   identification, a protected qubit remains open at five addresses.

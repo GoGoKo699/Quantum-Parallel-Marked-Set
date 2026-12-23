@@ -59,3 +59,9 @@ state ensembles. The [fixed-error comparison](../science/two-flagged-erasures.md
 uses the constant-Gram case and proves its measurement formula directly.
 The query analysis bounds the allowed Gram entry and constructs the
 survivor ensemble after loss.
+
+## Exact recovery through a fixed number of erasures
+
+Wu and Duan's entangled lower bound tests a clean output overlap. The weighted parity conditions of Montanaro, Jozsa and Mitchison also concern the output of an intact layer. Here each lost tuple forces a separate orthogonality test. The [count criterion](../science/fixed-loss-threshold.md#the-equations-seen-by-lost-ports) turns those tests into vanishing signed moments through the loss count. Ordinary Vandermonde interpolation separates hidden tuples at the receiver. The required number of calls depends on the feasibility of the remaining diagonal equations.
+
+The [three-loss proof](../science/three-flagged-erasures.md) extracts an extremal distribution from these equations and uses interior feasibility to reach the limiting constant. The [four-loss obstruction](../science/fixed-loss-threshold.md#what-the-fourth-loss-detects) depends on joint fourth moments. The matching upper limit uses Lagrange interpolation, Fourier inversion and a finite-dimensional change of measure. Its key step is controlling the correction to the conditional law by a determinant estimate whose exponent does not depend on the number of count values. These conclusions use a known fixed number of marks, a single parallel layer and flags only after the query ports are lost.
