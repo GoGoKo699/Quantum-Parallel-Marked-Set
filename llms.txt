@@ -16,6 +16,10 @@ Scientific routes
 - science/flagged-query-law.md: exact singleton query threshold after one
   flagged port loss, two occupancy moments, orbit probes and a tagged
   exact decoder. The converse permits arbitrary protected memory.
+- science/unprotected-search.md gives the same optimal one-loss width for
+  N >= 8 with no protected memory. At half width the N²-word floor for pure
+  probes is tight exactly at real Hadamard orders. Includes finite cases,
+  cyclic orders and polynomial support via compression.
 - science/two-flagged-erasures.md: five occupancy moments after two flagged
   port losses, a 3N/4+O(1) exact query law, two finite-field tags and exact
   coherent recovery. The fixed-error comparison permits any fixed
@@ -49,8 +53,8 @@ Read the model before comparing with a bit oracle, controlled phase access,
 multi-round enumeration or a circuit-depth benchmark. The finite program
 covers every supplied admissible cardinality. The Laguerre expansion takes
 the large-address limit at a fixed number of marks. For balanced weight,
-complementary sets implement the same phase channel. The one-loss exact probe
-uses an N-dimensional protected tag. The two-loss exact probe uses two
+complementary sets implement the same phase channel. The general tagged one-loss probe uses an N-dimensional register.
+At N >= 8 the cyclic probe removes it entirely. The two-loss exact probe uses two
 protected field elements. Both give the same query count for exact classical
 and coherent recovery with unrestricted protected dimension. The qutrit
 result concerns protected dimension at five addresses. For related

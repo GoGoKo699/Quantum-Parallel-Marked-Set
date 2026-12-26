@@ -71,6 +71,14 @@ diagonal entries. The two orders of a distinct survivor pair bound its Gram
 rank by twice the protected tag dimension. The moment equations are enough
 to force an explicit common Gram structure. [Gram identities](../science/flagged-erasure.md#the-gram-identities-at-five-addresses)
 
+## Reading the erased address from the survivors
+
+Use §§2.1.3 and 3.1 for the [eight-address example](../science/unprotected-search.md#a-matching-hadamard-receiver). Take the eight constant words of length four. For each nonzero three-bit string $`b`$, divide the addresses $`j`$ by $`b\cdot j`$ modulo two. List each half in increasing order and include its four cyclic shifts. The equal superposition has $`8+7\cdot2\cdot4=64`$ terms.
+
+Erase the first letter. For example, splitting by the lowest bit gives the word $`(0,2,4,6)`$. Seeing the three surviving letters in a basis term determines the missing zero, since any other split shares at most two letters with this half. Implement that lookup coherently. Measuring the surviving string would destroy the phase information.
+
+Fix hidden zero. One constant and one shift per split contribute eight terms. Flip the sign of each nonconstant row to obtain the Walsh matrix. Its normalized transpose decodes the mark. Repeat the calculation with another hidden value and keep the sign acquired at the missing letter. Why would dropping that sign still give correct labels but risk destroying a superposition? Compare the environment factor in [the coherent decoder](../science/unprotected-search.md#what-the-receiver-must-preserve).
+
 ## What changes the call budget
 
 Summing the diagonal branch equations over all marked pairs gives the

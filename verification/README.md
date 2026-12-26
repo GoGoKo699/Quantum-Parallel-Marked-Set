@@ -46,6 +46,25 @@ membership for the two target moments. These checks cover all four residue
 classes. The [query-budget proof](../science/flagged-query-law.md) gives the
 all-size converse and construction.
 
+## Search without protected memory
+
+```bash
+python3 verification/check_unprotected_search.py
+```
+
+This standard-library check constructs the [cyclic probes](../science/unprotected-search.md) and enumerates every lost position. It checks that the surviving words remain distinct and each hidden letter has probability $`1/N`$. It then multiplies all oracle signs from the full words and checks every weighted off-diagonal inner product by integer arithmetic.
+
+| Addresses | Calls | Occupied words | Construction |
+|---|---:|---:|---|
+| 8 | 4 | 64 | Binary Hadamard |
+| 9 | 5 | 819 | Singleton and paired offsets in the repeated class |
+| 10 | 6 | 6,310 | Greedy cyclic orders |
+| 11 | 6 | 10,703 | Greedy cyclic orders |
+| 12 | 6 | 144 | Paley Hadamard |
+| 16, 32 | 8, 16 | 256, 1,024 | Binary Hadamard |
+
+The nine through eleven cases certify the finite steps in the proof. The other examples test the Hadamard receiver. The all-size counting argument and polynomial support compression are analytical.
+
 ## Two flagged erasures
 
 ```bash
