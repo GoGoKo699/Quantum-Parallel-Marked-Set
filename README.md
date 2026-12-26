@@ -4,6 +4,8 @@
 
 The oracle flips the phase of each marked address. All calls act at once on separate address registers. The output is the complete set of marked addresses.
 
+**One lost port needs no protected memory for a single mark among $`N\ge8`$ addresses.** At the exact minimum call budget, the order of the queried addresses can reveal the missing letter without measuring the mark. When four divides $`N`$, a pure probe requires at least $`N^2`$ occupied address words. Equality is equivalent to a real Hadamard matrix of order $`N`$. [Construction and converse](science/unprotected-search.md)
+
 **Losing four query ports removes the leading saving.** If arbitrary ports disappear just after the oracle layer, the receiver knows their positions. With one mark and three lost ports, exact recovery needs about 93.5% as many calls as addresses. With four or more fixed losses the fraction tends to one, even with unrestricted protected memory. [Fixed-loss theorem](science/fixed-loss-threshold.md)
 
 **When the count itself is unknown**, [Quantum Hamming Weight Query Depth](https://github.com/GoGoKo699/Quantum-Hamming-Weight-Query-Depth) gives a different answer. With three bit-oracle calls per five input bits and two flagged losses, the optimal worst-case probability of reporting the count tends to **0.771137464**. Here [two protected checksums](science/weight-after-loss.md) turn that problem into an exact finite optimization. They recover the lost address and response labels without measuring the parity mask.
@@ -58,6 +60,11 @@ moments and gives a probe and receiver with a protected register of dimension
 $`N`$. The same call minimum holds for coherent recovery when the protected
 dimension is unrestricted.
 
+For $`N\ge8`$ the [receiver without protected memory](science/unprotected-search.md)
+attains the same optimum with polynomially many known gates. For example,
+with eight addresses it uses four calls in a superposition of 64 address
+words. After any one loss the 64 survivor words are distinct.
+
 For five addresses, the minimum is three calls and the
 [specialized probe](science/flagged-erasure.md#a-qutrit-construction) uses
 a protected qutrit. The qutrit is optimal for coherent recovery of the
@@ -86,6 +93,7 @@ protected stored quantum register.
 - [Fixed-mark asymptotics](science/asymptotics.md) proves the Laguerre coefficient and the parity-grid construction.
 - [Schur decoder](science/receiver.md) gives the readout circuit and accounts for routing, workspace and gate precision.
 - [One-loss query budget](science/flagged-query-law.md) gives the exact singleton threshold, probe and receiver.
+- [Search without protected memory](science/unprotected-search.md) separates hidden letters by cyclic ordering and proves the Hadamard criterion at half width.
 - [Two-loss query budget](science/two-flagged-erasures.md) gives the leading exact cost and the fixed-error comparison.
 - [Unknown Hamming weight](science/weight-after-loss.md) extends the two protected sums to ordinary bit calls and proves the finite optimization for two losses.
 - [Three-loss query budget](science/three-flagged-erasures.md) derives the sharp constant and gives a finite eight-address probe.
@@ -103,7 +111,7 @@ Follow the [verification guide](verification/README.md) to check exact rational 
 
 ## Scope
 
-The query count charges every active phase-oracle port, including padding. Probe preparation, reversible address routing and collective readout also contribute to the circuit cost. The exact protocols use ideal known operations. The fixed-mark expansion takes the number of addresses to infinity with the number of marks held fixed. The flagged-erasure results charge each erased port and state the protected register separately.
+The query count charges every active phase-oracle port, including padding. Probe preparation, reversible address routing and collective readout also contribute to the circuit cost. The exact protocols use ideal known operations. The fixed-mark expansion takes the number of addresses to infinity with the number of marks held fixed. The flagged-erasure results charge each erased port and state the protected register separately. The one-loss support bound counts occupied address tuples in a pure probe. It does not lower-bound the number of preparation gates.
 
 ## Purpose and contact
 

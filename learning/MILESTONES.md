@@ -345,25 +345,25 @@ The first **12 milestones** build the access model, exact discrimination criteri
 
 **Central question.** How does the scalar parity moment method change after loss?
 
-**Understanding target.** From the matching-branch overlaps, derive the two occupancy moments for one loss. For two losses, split the terms according to whether the hidden addresses coincide and derive the collision moments. At five addresses, group survivor pairs by parity and use the Gram rank and forced repeated-tuple weights to derive the no-quantum-memory obstruction.
+**Understanding target.** From the matching-branch overlaps, derive the two occupancy moments for one loss. For two losses, split the terms according to whether the hidden addresses coincide and derive the collision moments. At half width, condition on one hidden address to derive the uniform port law and the square support bound. At five addresses, group survivor pairs by parity and use the Gram rank and forced repeated-tuple weights to derive the no-quantum-memory obstruction.
 
 **Prerequisites.** [M07](#m07-differences-between-candidates), [M15](#m15-the-exact-moment-program), [M27](#m27-tracing-out-a-queried-port).
 
 **Conceptual connection.** The diagonal entries constrain the call budget even with arbitrary protected memory. At five addresses, a protected tag of dimension d supplies two copies of its space for each distinct survivor pair. The full Gram matrices constrain d.
 
-**Canonical sources.** [One-loss moments](../science/flagged-query-law.md#two-moments-from-the-lost-address-branches) · [Two-loss moments](../science/two-flagged-erasures.md#five-occupancy-moments) · [Gram identities](../science/flagged-erasure.md#the-gram-identities-at-five-addresses) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
+**Canonical sources.** [One-loss moments](../science/flagged-query-law.md#two-moments-from-the-lost-address-branches) · [Square support bound](../science/unprotected-search.md#why-half-the-addresses-force-a-square-support-bound) · [Two-loss moments](../science/two-flagged-erasures.md#five-occupancy-moments) · [Gram identities](../science/flagged-erasure.md#the-gram-identities-at-five-addresses) · [Watrous §§2.1, 3.1](WATROUS_BRIDGE.md#from-a-lost-port-to-branch-supports)
 
 ### M29 A protected qutrit and a general receiver
 
 **Central question.** How does the receiver separate hidden tuples without learning the mark too early?
 
-**Understanding target.** At five addresses, trace the signed cancellations and cube-root phases in the protected qutrit probe. For several losses, show how the surviving ports and one field sum per lost port determine the hidden tuple. Explain why the same isometry preserves coherence between candidate labels. For two erased bit-oracle ports, recover the missing address and response labels with two checksums and identify what remains unknown about the input.
+**Understanding target.** At five addresses, trace the signed cancellations and cube-root phases in the protected qutrit probe. At eight addresses, build the 64 words and recover the erased letter coherently. Show why reaching the support bound forces a Hadamard matrix and how cyclic ordering can work without one. For several losses, show how the surviving ports and one field sum per lost port determine the hidden tuple. Explain why the same isometry preserves coherence between candidate labels. For two erased bit-oracle ports, recover the missing address and response labels with two checksums and identify what remains unknown about the input.
 
 **Prerequisites.** [M26](#m26-lossless-readout-and-resources), [M27](#m27-tracing-out-a-queried-port), [M28](#m28-matrix-valued-parity-constraints).
 
 **Conceptual connection.** The qutrit example separates memory cost from call count. For exact search, the protected sums leave only the matching hidden-tuple equations to solve. For counting, the sums let the receiver implement a different measurement in each branch. This makes the finite optimization over branch measurements attainable.
 
-**Canonical sources.** [Qutrit construction](../science/flagged-erasure.md#a-qutrit-construction) · [General receiver](../science/fixed-loss-threshold.md#the-equations-seen-by-lost-ports) · [Exact finite program for counting](../science/weight-after-loss.md) · [Watrous §§2.3, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
+**Canonical sources.** [Qutrit construction](../science/flagged-erasure.md#a-qutrit-construction) · [Cyclic orders](../science/unprotected-search.md) · [Eight-address example](WATROUS_BRIDGE.md#reading-the-erased-address-from-the-survivors) · [General receiver](../science/fixed-loss-threshold.md#the-equations-seen-by-lost-ports) · [Exact finite program for counting](../science/weight-after-loss.md) · [Watrous §§2.3, 3.1](WATROUS_BRIDGE.md#the-qutrit-and-coherent-recovery)
 
 ### M30 What recovery requires
 

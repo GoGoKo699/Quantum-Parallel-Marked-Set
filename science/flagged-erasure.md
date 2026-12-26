@@ -6,7 +6,8 @@ For five addresses, three simultaneous calls are necessary and sufficient when o
 
 The [general query law](flagged-query-law.md) solves the singleton query budget
 after one erasure using an explicitly charged $`N`$-dimensional tag. The
-five-address analysis here resolves the smaller protected dimension for
+[ordering construction](unprotected-search.md) removes that tag for
+$`N\ge8`$ without raising the call budget. The five-address analysis here resolves the smaller protected dimension for
 coherent recovery and bounds it for exact label recovery.
 
 ## Model

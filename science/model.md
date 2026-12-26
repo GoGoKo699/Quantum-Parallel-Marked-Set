@@ -38,7 +38,7 @@ protected register. The [exact flagged-loss query budget](flagged-query-law.md)
 for one mark and $`N\ge4`$ is $`N/2`$ at $`N=0\pmod4`$, $`N/2+1`$ at
 $`N=2\pmod4`$, and $`(N+1)/2`$ for odd $`N`$. Its converse permits arbitrary
 protected memory, and a protected register of dimension $`N`$ attains both
-exact identification and coherent recovery. The
+exact identification and coherent recovery. For $`N\ge8`$ the [ordering construction](unprotected-search.md) achieves both tasks with no protected register. With $`t=N/2`$ calls a pure probe needs at least $`N^2`$ occupied address words even with storage. A real order-$`N`$ Hadamard matrix is necessary and sufficient for equality. The
 [five-address construction](flagged-erasure.md#a-qutrit-construction)
 uses three calls and reduces the protected register to a qutrit. A qutrit is
 optimal for coherent recovery in that case. A protected qubit for exact label

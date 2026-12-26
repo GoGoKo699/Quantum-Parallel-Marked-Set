@@ -18,7 +18,7 @@ position. Count every call, including the erased one.
 | Odd $`N\ge5`$ | $`(N+1)/2`$ |
 
 The converse allows an arbitrary protected quantum register. The construction
-uses a protected register of dimension $`N`$ and also allows exact coherent
+on this page uses a protected register of dimension $`N`$ and also allows exact coherent
 recovery of the queried mark-state span. The same query minimum therefore
 applies to both tasks when the protected dimension is unrestricted. The
 lossless singleton minimum is $`\lceil(N-\sqrt N)/2\rceil`$. One flagged loss
@@ -137,5 +137,4 @@ vector to the probe in its $`N^{t+1}`$-dimensional space. For one flag, successi
 two-level rotations can map the $`N^2`$ orthogonal branch vectors to known
 basis labels using $`O(N^{t+2})`$ such rotations in the $`N^t`$-dimensional
 receiver space. The query law charges the $`t`$ oracle uses and gives an explicit
-memory budget. Efficient elementary-gate complexity and minimum protected
-dimension for general $`N`$ remain separate questions.
+memory budget. For $`N\ge8`$, [ordering the addresses](unprotected-search.md) eliminates the protected register at exactly these call counts. A sparse choice of multisets makes both preparation and coherent decoding polynomial in size with ideal rotations.
